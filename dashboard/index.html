@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN LAUNCH RADAR</div>
+  <div class="meta" id="meta">Loading snapshot…</div>
+</header>
+
+<section class="method">
+  <strong>How a value is made.</strong>
+  Implied value = TVL × category multiple × growth factor × age factor.
+  The multiple is the median mcap/TVL of the token-bearing protocols in the same
+  category (whole-field median where a category has too few comparables).
+  Growth is the protocol's own 7-day TVL change, clamped to −30%…+30%.
+  Age is how long it has run with no token recorded, capped at +50%.
+  Token-bearing protocols are the yardstick only — they are never ranked.
+  <span class="dim">Data: DefiLlama snapshot as of <b id="asof">—</b>. An implied value is this board's own claim, never make.fun's.</span>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="chain"><option value="">All chains</option></select>
+  <select id="tvl">
+    <option value="">Any TVL</option>
+    <option value="50">$50M+ (watchlist size)</option>
+    <option value="20">$20M–$50M</option>
+    <option value="10">$10M–$20M</option>
+    <option value="5">Under $10M</option>
+  </select>
+  <label class="chk"><input id="wl" type="checkbox"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main id="main">
+  <div class="tablewrap">
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chains" class="col-chains">Chains</th><th data-k="tvl_usd">TVL</th><th data-k="change_7d">7d</th>
+      <th data-k="implied_value_usd">Implied value</th><th class="col-wl">Watchlist</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  </div>
+
+  <aside id="detail" hidden>
+    <button id="close" title="Close">×</button>
+    <div id="detailBody"></div>
+  </aside>
+</main>
+
+<section class="yard">
+  <h2>The yardstick — where the multiples come from</h2>
+  <p>Token-bearing protocols are not ranked. Their median mcap/TVL per category is the
+  multiple each pre-token protocol is valued at. Whole-field median: <b id="overall">—</b>.</p>
+  <div id="multiples" class="mults"></div>
+</section>
+
+<footer>Token Launch Radar · built from the sealed 2026-11-14 snapshot · every launch candidate ranked by implied value · farm plans are the board's own suggestions, not advice.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
